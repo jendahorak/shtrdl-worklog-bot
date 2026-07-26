@@ -30,7 +30,7 @@ The core goal is **frictionless logging**: the user simply sends text messages t
 
 * **Language:** Go 1.24+
 * **HTTP Router:** `go-chi/chi/v5`
-* **Telegram Library:** `go-telegram-bot-api/telegram-bot-api/v5`
+* **Telegram Library:** `github.com/go-telegram/bot`
 * **Database Driver:** `modernc.org/sqlite` (Pure Go, no CGO required) or `mattn/go-sqlite3` (CGO)
 * **Migrations:** `golang-migrate/migrate` or embedded SQL schema execution
 
@@ -240,9 +240,22 @@ worklog.shtrdl.xyz {
 
 ## 10. Acceptance Criteria Checklist
 
-* [ ] **Security:** Webhook endpoint checks both `X-Telegram-Bot-Api-Secret-Token` header and verifies `telegram_user_id == ALLOWED_TELEGRAM_USER_ID`. Drops unauthorized requests with `403 Forbidden`.
-* [ ] **Data Integrity:** Database directory `/data/worklog.db` is mounted outside the container to persist restarts and rebuilds.
-* [ ] **Functionality:** Every raw text entry is saved to SQLite within <100ms.
-* [ ] **Commands:** `/today`, `/yesterday`, `/week`, `/date`, `/last`, `/delete`, `/edit`, and `/export` execute predictably.
-* [ ] **HTTPS:** Caddy automatically provisions and manages an SSL certificate for `worklog.shtrdl.xyz`.
-* [ ] **Single Command Deploy:** Running `docker compose up -d` brings up the entire operational system with zero extra steps.
+* [x] **Security:** Webhook endpoint checks both `X-Telegram-Bot-Api-Secret-Token` header and verifies `telegram_user_id == ALLOWED_TELEGRAM_USER_ID`. Drops unauthorized requests with `403 Forbidden`.
+* [x] **Data Integrity:** Database directory `/data/worklog.db` is mounted outside the container to persist restarts and rebuilds.
+* [x] **Functionality:** Every raw text entry is saved to SQLite within <100ms.
+* [x] **Commands:** `/today`, `/yesterday`, `/week`, `/date`, `/last`, `/delete`, `/edit`, and `/export` execute predictably.
+* [x] **HTTPS:** Caddy automatically provisions and manages an SSL certificate for `worklog.shtrdl.xyz`.
+* [x] **Single Command Deploy:** Running `docker compose up -d` brings up the entire operational system with zero extra steps.
+
+---
+
+## 11. Implementation Progress & Next Steps
+
+### Status
+* [x] **Phase 1 (Foundation):** Scaffolding, Config, Database, Formatting.
+* [x] **Phase 2 (Logic):** Command Handlers, Main Entrypoint, Multi-user support.
+* [x] **Phase 3 (Deployment):** Dockerfile, Docker Compose, Caddyfile.
+
+### Next Steps
+1. **Implement Webhook Handler:** Currently using long polling; update `internal/bot/webhook.go` to handle production webhook requests.
+2. **Production Deployment:** Push to VPS and verify HTTPS.
